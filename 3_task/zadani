@@ -1,0 +1,9 @@
+aplikace bude schopen zachytávat stisky kláves a bude si je nějakým libovolným způsobem ukládat do paměti nebo souboru. 
+Když bude mít aplikace zachycený nějaký rozumný objem dat nebo uběhne nějaký čas, tak data odešle k útočníkovi (emailem, na server (třeba Webhook.site) nebo jiným libovolným způsobem). 
+aplikace se bude automaticky spouštět po startu Windows pomocí registrů. aplikace při spuštění zjistí, jestli v registrech existuje záznam, který ho spouští z aktuálního umístění. 
+Když záznam neexistuje, tak si záznam aplikace pomocí Windows API v registrech vytvoří. 
+Když záznam existuje, ale aktuální umístění aplikaceu nesouhlasí se záznamem, tak ho nahradí aktuální cestou. 
+Když záznam existuje a umístění souhlasí, tak neprovádí žádnou úpravu registrů.
+
+BONUS (1 bod) 
+Chceš bod navíc? 😍 Rozšiř aplikace o vyžádání oprávnění administrátora a vypnutí firewallu.
